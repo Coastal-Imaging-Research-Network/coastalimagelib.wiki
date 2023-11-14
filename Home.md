@@ -4,4 +4,3 @@ This Wiki is intended to serve as a reference for those interested in using the 
 
 This package was developed and tested on data collected from the Argus Tower, a 43 m tall observation structure in Duck, North Carolina at the US Army Corps of Engineers Field Research Facility that holds six stationary cameras which collect twice- hourly image products of the dry beach and surf zone. Thus, CoastalImageLib also contains functions designed to interface with the file storage and collection system implemented at the Argus Tower. 
 
-Note: If utilizing CoastalImageLib, please cite our [SoftwareX publication.](https://www.sciencedirect.com/science/article/pii/S2352711022001339)
