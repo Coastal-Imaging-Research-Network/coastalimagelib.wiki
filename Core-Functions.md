@@ -1,4 +1,4 @@
-The module [**corefunctions.py**](https://github.com/Coastal-Imaging-Research-Network/coastalimagelib/blob/main/coastalimagelib/corefunctions.py) contains a series of functions that implement fundamental photogrammetry calculations to georectify oblique imagery onto a user-defined real world XYZ grid and merge multiple camera views, for both grayscale and color images. Additionally, this module contains functions to generate statistical image products for a given set of images and corresponding camera extrinsic and intrinsic values, as well as functions to generate pixel instruments for use in bathymetric inversion, surface current, or run-up calculations. 
+The module [**corefunctions.py**](https://github.com/Coastal-Imaging-Research-Network/coastalimagelib/blob/dev/src/coastalimagelib/corefunctions.py) contains a series of functions that implement fundamental photogrammetry calculations to georectify oblique imagery onto a user-defined real world XYZ grid and merge multiple camera views, for both grayscale and color images. Additionally, this module contains functions to generate statistical image products for a given set of images and corresponding camera extrinsic and intrinsic values, as well as functions to generate pixel instruments for use in bathymetric inversion, surface current, or run-up calculations. 
 
 # Georectification and Merging Multiple Camera Views
 For rectification tasks, the user first initializes an **XYZGrid()** object. The user specifies x and y limits and resolution of the real- world grid in x and y directions. The value given for z should be the estimated water level at the time of data collection relative to the local vertical datum used in specifying extrinsic information. See [XYZGrid](https://github.com/Coastal-Imaging-Research-Network/coastalimagelib/wiki/XYZGrid) for more info.
@@ -28,7 +28,7 @@ The corefunctions.py module also contains the function pixelStack() to create su
 Functions are grouped by usage--core rectification functions, and pixel image and product functions--and listed in alphabetical order.
 ## Core rectification functions
 ### **`cameraSeamBlend(IrIndv, numcams, nc)`**
-[source](https://github.com/Coastal-Imaging-Research-Network/coastalimagelib/blob/efc688a72f1dc0875878a57dc34bd90676a367c4/coastalimagelib/corefunctions.py#L230C5-L230C41)
+[source](https://github.com/Coastal-Imaging-Research-Network/coastalimagelib/blob/36e09b291b6e4e0c53e22648ef115fe01cce7d43/src/coastalimagelib/corefunctions.py#L230)
 
     This function takes rectifications from different cameras (but same grid)
     and merges them together into a single rectification.
