@@ -1,5 +1,3 @@
-For function definitions and examples, jump to [core functions and examples](https://github.com/Coastal-Imaging-Research-Network/coastalimagelib/wiki/Core-Functions-Definitions-and-Examples).
-
 # Georectification and Merging Multiple Camera Views
 The module [**corefunctions.py**](https://github.com/Coastal-Imaging-Research-Network/coastalimagelib/blob/main/coastalimagelib/corefunctions.py) contains a series of functions that implement fundamental photogrammetry calculations to georectify oblique imagery onto a user-defined real world XYZ grid and merge multiple camera views, for both grayscale and color images. Additionally, this module contains functions to generate statistical image products for a given set of images and corresponding camera extrinsic and intrinsic values, as well as functions to generate pixel instruments for use in bathymetric inversion, surface current, or run-up calculations. 
 
