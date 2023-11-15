@@ -69,7 +69,8 @@ Example:
 
     This function computes the distorted UV coordinates (UVd)  that
     correspond to a set of world xyz points for a given camera m matrix
-    for DLT equations
+    for DLT equations. Used with DLT-formatted intrinsic and extrinsic
+    camera parameters.
 
     Arguments:
         cal: CameraData object containing the DLT coefficient vector A->L
@@ -81,7 +82,8 @@ Example:
 
 Example:
 
-    Ud, Vd = xyz2DistUV(grid, calib)
+    if calib.mType == "DLT":
+        Ud, Vd = dlt2UV(grid, calib)
 
 ### **`getPixels(image, Ud, Vd, s)`**
 
@@ -140,6 +142,97 @@ Example:
         else:
             image = matchHist(ref, image)
 
+### **`mergeRectify(input_frames, cameras, grid)`**
+
+[source](https://github.com/Coastal-Imaging-Research-Network/coastalimagelib/blob/36e09b291b6e4e0c53e22648ef115fe01cce7d43/src/coastalimagelib/corefunctions.py#L291)
+
+    This function performs image rectifications at one timestamp given
+    the associated extrinsics, intrinsics, and distorted images
+    corresponding to each camera contained within the CameraData object.
+    The function utilizes matchHist to match images from each camera
+    to the same histogram, then calls xyz2DistUV or dlt2UV to find
+    corresponding UVd values to the input grid and pulls the rgb pixel
+    intensity for each value using getPixels.
+
+    If a multi-camera rectification is desired, images, intrinsic_list,
+    and extrinsic_list can be input as cell values for each camera.
+
+    The function calls cameraSeamBlend as a last step to merge the values.
+
+    Inputs:
+        input_frames (list OR ndarray): 1xK list of paths to images for
+            each camera, OR NxMxK struct of images, one image per camera
+            at the desired timestamp for rectification
+        cameras (array of CameraData objects): contains:
+            intrinsic_list (list): 1x11xK internal calibration data for
+                each camera
+            extrinsic_list (list): 1x6xK external calibration data for
+                each camera
+            mType: intrinsic format ('DLT' or 'CIRN')
+        xyz (ndarray): XYZ rectification grid
+
+    Returns:
+        Ir (ndarray): Image intensities at xyz points (georectified image)
+
+Example:
+
+   rect_frame = mergeRectify(image_list, cameras, grid)
+
+### **`rectVideos(video_list, cameras, grid, numFrames, savefps = 'None')`**
+
+[source](https://github.com/Coastal-Imaging-Research-Network/coastalimagelib/blob/36e09b291b6e4e0c53e22648ef115fe01cce7d43/src/coastalimagelib/corefunctions.py#L368)
+
+    This function performs image rectifications on video files,
+    and saves a merged and rectified .avi to the user's drive.
+
+    Inputs:
+        video_list (list): 1xK list of paths to video files for each camera
+        cameras (array of CameraData objects): 1xK array of CameraData
+            intrinsic_list (list): 1x11xK internal calibration data
+            extrinsic_list (list): 1x6xK external calibration data
+            mType: intrinsic format ('DLT' or 'CIRN')
+        xyz (ndarray): XYZ rectification grid
+        numFrames (int): number of frames to rectify
+        savefps = frames per second to save video at, default is 'None'
+            If 'None is specified, video will be saved at the same fps as the first input video
+
+    Returns:
+        rect_array: h x w x numFrames array of rectified frames
+
+Example:
+
+    numFrames = 20 # 2 fps for 10 seconds
+    loc = 'C:/Documents/GitHub/coastalimagelib/coastalimagelib/ExampleData/example-data-videos/'
+    videoFileBase = '1604152800.Sat.Oct.31_14_00_00.GMT.2020' # ExampleVideos/
+    video_list = [(loc + '.'.join([videoFileBase, i, 'avi'])) for i in cams]
+
+    #Call rectVideos
+    rect = rectVideos(video_list, cameras, grid, 5, savefps = 1)
+
+### **`xyz2DistUV(grid, cal)`**
+
+[source](https://github.com/Coastal-Imaging-Research-Network/coastalimagelib/blob/36e09b291b6e4e0c53e22648ef115fe01cce7d43/src/coastalimagelib/corefunctions.py#L22)
+
+    This function computes the distorted UV coordinates (UVd)  that
+    correspond to a set of world xyz points for for given camera
+    extrinsics and intrinsics. Function also
+    produces a flag variable to indicate if the UVd point is valid. 
+    Used with CIRN-formatted. intrinsic and extrinsic parameter values.
+
+    Arguments:
+        cal: CameraData object containing the DLT coefficient vector A->L
+        grid: XYZGrid object containing real world coords
+
+    Returns:
+        DU: Nx1 vector of distorted U coordinates for N points
+        DV: Nx1 vector of distorted V coordinates for N points
+
+Example:
+
+    if calib.mType == "CIRN":
+        Ud, Vd = xyz2DistUV(grid, calib)
+
+
 ## Pixel and image product functions
 ### **`imageStats(im_mat, save_flag=0, disp_flag=0)`**
 
@@ -169,5 +262,54 @@ Example:
 
     imageStats(all_frames, save_flag = 0, disp_flag = 1)
 
+### **`pixelStack(frames, grid, cameras, disp_flag=0)`**
 
+[source](https://github.com/Coastal-Imaging-Research-Network/coastalimagelib/blob/36e09b291b6e4e0c53e22648ef115fe01cce7d43/src/coastalimagelib/corefunctions.py#L453)
+
+    Function that creates pixel instruments for use in bathymetric inversion,
+    surface current, run-up calculations, or other quantitative analyses.
+    Instruments can be made in both world and a local rotated coordinate
+    system. However, for ease and accuracy, if planned to use in bathymetric
+    inversion, surface current, or run-up applications, it should occur
+    in local coordinates.
+
+
+    Inputs:
+        grid: XYZGrid object of desired real world coordinates
+        cameras_images (array): N x M x K x num_frames struct of images,
+            one image per camera (K) at the desired timestamp
+            for rectification (N x M is image height x image width,
+            K is number of cameras, num_frames is number of frames)
+        cameras (K length array of CameraData objects): contains
+            intrinsic_list (list): 1x11xK internal calibration data
+            extrinsic_list (list): 1x6xK external calibration data
+            origin: local origin (x,y,z,angle)
+            mType (string): format of intrinsic matrix,
+                'CIRN' is default, 'DLT' is also supported
+        sample_freq (int): desired frequency at which to grab pixels.
+            This does not factor in camera metadata. User must know frames
+            per second of collection. freq=1 means grab pixels at every frame.
+            For example, freq=2 means grab pixels at every other frame.
+        disp_flag (bool): flag to display output image products
+            coords (string): 'geo' or 'local'; if 'geo',
+            extrinsics transformed to local but origin is needed to transform
+
+    Returns:
+        pixels (ndarray): pixel intensities at xyz points (georectified image).
+            Size depends on type of pixels. Axis 3 has the same length
+            as number of frames/ sample rate
+
+Example:
+
+    cameras = np.empty(len(cams),dtype=object)
+    for i in range(len(cams)):
+        cameras[i] = cf.CameraData(m[i], ex[i], coords = 'local', origin= 'None', mType = 'DLT', nc=3)
+
+    #Cross- shore Transect
+    xMin = 100
+    xMax = 300
+    y = 1200
+    dx = 5
+    alongshore_trans = cf.XYZGrid([xMin, xMax], [y], dx, dy, z)
+    rect = pixelStack(image_list, alongshore_trans, cameras, disp_flag=1)
 
