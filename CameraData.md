@@ -44,6 +44,7 @@ A **CameraData()** Python object is created for each calibrated camera being uti
 ### example
     #m[] is list of intrinsic calibration parameters
     #ex[] is list of exstrinsic calibration parameters
+
     cams = ['camera1', 'camera2']
     cameras = np.empty(len(cams),dtype=object)
     for i in range(len(cams)):
