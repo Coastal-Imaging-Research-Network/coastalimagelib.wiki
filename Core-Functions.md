@@ -105,34 +105,6 @@ Example:
     # Grab pixels from image at each position
     ir = getPixels(image, Ud, Vd, s)
 
-### **`imageStats(im_mat, save_flag=0, disp_flag=0)`**
-
-[source](https://github.com/Coastal-Imaging-Research-Network/coastalimagelib/blob/36e09b291b6e4e0c53e22648ef115fe01cce7d43/src/coastalimagelib/corefunctions.py#L561)
-
-    This function generates statistical image products for a given set of
-    images and corresponding extrinsics/intrinsics. The statistical image
-    products are the timex, brightest, variance, darkest.
-
-    All images must have the same dimensions.
-
-    Attributes:
-        Bright: brightest pixels at each location across the
-                collection
-        Dark: darkest pixels at each location across the collection
-        Timex: time- exposure (mean) of all pixels at each location
-                across the collection
-        Variance: standard deviation of all pixels at each location
-                across the collection
-
-    Args:
-        im_mat (ndarray): matrix of images
-        save_flag (bool): flag to indicate if products should be saved
-                automatically to the user's drive
-
-Example:
-
-    imageStats(all_frames, save_flag = 0, disp_flag = 1)
-
 ### **`matchHist(ref, image)`**
 
 [source](https://github.com/Coastal-Imaging-Research-Network/coastalimagelib/blob/36e09b291b6e4e0c53e22648ef115fe01cce7d43/src/coastalimagelib/corefunctions.py#L136)
@@ -167,5 +139,35 @@ Example:
             ref = image
         else:
             image = matchHist(ref, image)
+
+## Pixel and image product functions
+### **`imageStats(im_mat, save_flag=0, disp_flag=0)`**
+
+[source](https://github.com/Coastal-Imaging-Research-Network/coastalimagelib/blob/36e09b291b6e4e0c53e22648ef115fe01cce7d43/src/coastalimagelib/corefunctions.py#L561)
+
+    This function generates statistical image products for a given set of
+    images and corresponding extrinsics/intrinsics. The statistical image
+    products are the timex, brightest, variance, darkest.
+
+    All images must have the same dimensions.
+
+    Attributes:
+        Bright: brightest pixels at each location across the
+                collection
+        Dark: darkest pixels at each location across the collection
+        Timex: time- exposure (mean) of all pixels at each location
+                across the collection
+        Variance: standard deviation of all pixels at each location
+                across the collection
+
+    Args:
+        im_mat (ndarray): matrix of images
+        save_flag (bool): flag to indicate if products should be saved
+                automatically to the user's drive
+
+Example:
+
+    imageStats(all_frames, save_flag = 0, disp_flag = 1)
+
 
 
