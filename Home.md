@@ -6,3 +6,10 @@ This package was developed and tested on data collected from the Argus Tower, a 
 
 For an illustrative example of how to use coastalimagelib, see [this Jupyter Notebook](https://github.com/Coastal-Imaging-Research-Network/coastalimagelib/blob/main/coastalimagelib/CoastalImageLib_Illustrative_Example.ipynb).
 
+Jump to the different pages in this wiki:
+* [Software Architecture](https://github.com/Coastal-Imaging-Research-Network/coastalimagelib/wiki/Software-Architecture)
+* [Core functions](https://github.com/Coastal-Imaging-Research-Network/coastalimagelib/wiki/Core-Functions)
+* [Support functions](https://github.com/Coastal-Imaging-Research-Network/coastalimagelib/wiki/Support-Functions)
+* [XYZGrid class](https://github.com/Coastal-Imaging-Research-Network/coastalimagelib/wiki/XYZGrid)
+* [CameraData class](https://github.com/Coastal-Imaging-Research-Network/coastalimagelib/wiki/CameraData)
+
