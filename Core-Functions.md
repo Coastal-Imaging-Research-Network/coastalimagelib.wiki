@@ -25,3 +25,40 @@ The corefunctions.py module also contains the function pixelStack() to create su
 3. Cross- shore/ X Transect (sometimes referred to as Runup Array): Cross- shore transects can be utilized in estimating wave runup.
 
 # Function definitions and examples
+Functions are grouped by usage--core rectification functions, and pixel image and product functions--and listed in alphabetical order.
+## Core rectification functions
+### **`cameraSeamBlend(IrIndv, numcams, nc)`**
+[source](https://github.com/Coastal-Imaging-Research-Network/coastalimagelib/blob/efc688a72f1dc0875878a57dc34bd90676a367c4/coastalimagelib/corefunctions.py#L230C5-L230C41)
+
+    This function takes rectifications from different cameras (but same grid)
+    and merges them together into a single rectification.
+
+    The function performs a weighted average where pixels closest to the seams
+    are not weighted as highly as those closest to the center of the camera
+    rectification.
+
+    Notes:
+        - Calculates Euclidean distance to nearest non-zero pixel value
+        - edt: Euclidean Distance Transform
+
+    Args:
+        IrIndv (ndarray): A NxMxK matrix where N and M are the grid lengths
+            for the rectified image and K is the number of cameras.
+            Each k entry is a rectified image from a camera.
+        numcams (int): The number of cameras. Is also the K dimension in the
+            NxMxK matrix IrIndv
+        nc (int): size of color channel, eg: 1=grayscale, 3=RGB
+
+    Returns:
+        M (ndarray): A NxM uint8 matrix of the greyscale merged image.
+            N and M are the grid lengths for the rectified image.
+
+
+Example:
+
+    #This function is called from mergeRectify() as last step to merge values
+    #IrIndv is NxMx2 array of rectified images
+    numcams = 2
+    nc = 1
+    Ir = cameraSeamBlend(IrIndv, numcams, nc)
+    mergedImg = np.flipud(Ir.astype(np.uint8))
