@@ -2,7 +2,7 @@ A **CameraData()** Python object is created for each calibrated camera being uti
 
 ### class definition
 
-**`CameraData(intrinsics, extrinsics, origin="None", coords="local", mType="CIRN", nc=1`** [source](https://github.com/Coastal-Imaging-Research-Network/coastalimagelib/blob/efc688a72f1dc0875878a57dc34bd90676a367c4/coastalimagelib/corefunctions.py#L681)
+**`CameraData(intrinsics, extrinsics, origin="None", coords="local", mType="CIRN", nc=1`** [source](https://github.com/Coastal-Imaging-Research-Network/coastalimagelib/blob/36e09b291b6e4e0c53e22648ef115fe01cce7d43/src/coastalimagelib/corefunctions.py#L682)
 
 
     Object that contains camera matrices in homogenous coordinates from camera
