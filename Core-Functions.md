@@ -62,3 +62,110 @@ Example:
     nc = 1
     Ir = cameraSeamBlend(IrIndv, numcams, nc)
     mergedImg = np.flipud(Ir.astype(np.uint8))
+
+### **`dlt2UV(grid, cal)`**
+
+[source](https://github.com/Coastal-Imaging-Research-Network/coastalimagelib/blob/36e09b291b6e4e0c53e22648ef115fe01cce7d43/src/coastalimagelib/corefunctions.py#L100)
+
+    This function computes the distorted UV coordinates (UVd)  that
+    correspond to a set of world xyz points for a given camera m matrix
+    for DLT equations
+
+    Arguments:
+        cal: CameraData object containing the DLT coefficient vector A->L
+        grid: XYZGrid object containing real world coords
+
+    Returns:
+        DU= Nx1 vector of distorted U coordinates for N points.
+        DV= Nx1 vector of distorted V coordinates for N points.
+
+Example:
+
+    Ud, Vd = xyz2DistUV(grid, calib)
+
+### **`getPixels(image, Ud, Vd, s)`**
+
+[source](https://github.com/Coastal-Imaging-Research-Network/coastalimagelib/blob/36e09b291b6e4e0c53e22648ef115fe01cce7d43/src/coastalimagelib/corefunctions.py#L177)
+
+    Pulls rgb or gray pixel intensities from image at specified
+    pixel locations corresponding to X,Y coordinates calculated in either
+    xyz2DistUV or dlt2UV.
+
+    Args:
+        image (ndarray): image where pixels will be taken from
+        Ud: Nx1 vector of distorted U coordinates for N points
+        Vd: Nx1 vector of distorted V coordinates for N points
+        s: shape of output image
+
+    Returns:
+        ir (ndarray): pixel intensities
+
+Example:
+
+    # Grab pixels from image at each position
+    ir = getPixels(image, Ud, Vd, s)
+
+### **`imageStats(im_mat, save_flag=0, disp_flag=0)`**
+
+[source](https://github.com/Coastal-Imaging-Research-Network/coastalimagelib/blob/36e09b291b6e4e0c53e22648ef115fe01cce7d43/src/coastalimagelib/corefunctions.py#L561)
+
+    This function generates statistical image products for a given set of
+    images and corresponding extrinsics/intrinsics. The statistical image
+    products are the timex, brightest, variance, darkest.
+
+    All images must have the same dimensions.
+
+    Attributes:
+        Bright: brightest pixels at each location across the
+                collection
+        Dark: darkest pixels at each location across the collection
+        Timex: time- exposure (mean) of all pixels at each location
+                across the collection
+        Variance: standard deviation of all pixels at each location
+                across the collection
+
+    Args:
+        im_mat (ndarray): matrix of images
+        save_flag (bool): flag to indicate if products should be saved
+                automatically to the user's drive
+
+Example:
+
+    imageStats(all_frames, save_flag = 0, disp_flag = 1)
+
+### **`matchHist(ref, image)`**
+
+[source](https://github.com/Coastal-Imaging-Research-Network/coastalimagelib/blob/36e09b291b6e4e0c53e22648ef115fe01cce7d43/src/coastalimagelib/corefunctions.py#L136)
+
+    Chris Sherwood's method of using an RBG image
+
+    Matches the histogram of an input image to a reference
+    image saved in self in order to better blend seams
+    of multiple cameras.
+
+    Arguments:
+        ref (ndarray): reference image
+        image (ndarray): image to match histogram
+
+    Returns:
+        matched (ndarray): modified image with matching histogram
+
+Example:
+
+    # Iterate through each camera from to produce single merged frame
+    for k, (I, calib) in enumerate(zip(input_frames, cameras)):
+        nc = calib.nc
+        # Determine if the user provided a filepath or image
+        if isinstance(I, str):
+            # Load image from current camera
+            image = imageio.imread(I)
+        else:
+            image = input_frames[:, :, (k * nc): (k * nc + nc)]
+
+        # Match histograms
+        if k == 0:
+            ref = image
+        else:
+            image = matchHist(ref, image)
+
+
