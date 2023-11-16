@@ -18,7 +18,7 @@ DeBayering workflow:
 Example:
 
     #initialization
-    kwargs = {'cameraID': 'c1', 'rawPath': 'example.aiii', 'nFrames': 1, 'startFrame', 0}
+    kwargs = {'cameraID': 'c1', 'rawPath': 'example.raw', 'nFrames': 1, 'startFrame', 0}
     argusObj = cameraIO(**kwargs)
 
 # cameraIO class methods
@@ -65,7 +65,7 @@ Methods are listed in alphabetical order.
 # simple example using cameraIO class
 
     #initialization
-    kwargs = {'cameraID': 'c1', 'rawPath': 'example.aiii', 'nFrames': 1, 'startFrame', 0}
+    kwargs = {'cameraID': 'c1', 'rawPath': 'example.raw', 'nFrames': 1, 'startFrame', 0}
     argusObj = cameraIO(**kwargs)
 
     argusObj.readRaw()
