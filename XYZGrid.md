@@ -40,4 +40,4 @@ The XYZGrid() Python object holds the real world target grid on which rectificat
     dx = 1
     z = 0
 
-    grid = cf.XYZGrid([xMin,xMax], [yMin,yMax], dx, dy, z)
+    grid = XYZGrid([xMin,xMax], [yMin,yMax], dx, dy, z)
