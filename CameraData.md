@@ -116,7 +116,7 @@ Example:
 
 ### **`localTransformExtrinsics`**
 **localTransformExtrinsics()**
-[source](https://github.com/Coastal-Imaging-Research-Network/coastalimagelib/blob/36e09b291b6e4e0c53e22648ef115fe01cce7d43/src/coastalimagelib/corefunctions.py#L817
+[source](https://github.com/Coastal-Imaging-Research-Network/coastalimagelib/blob/33345ad5fd8dabfb5935430aa0880ae32601007d/src/coastalimagelib/corefunctions.py#L817)
 
     Transforms extrinsics in local coordinates to geo, or extrinsics
     in geo coordinates to local.
