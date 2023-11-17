@@ -1,4 +1,4 @@
-Welcome to the coastalimagelib wiki!
+Welcome to the coastalimagelib wiki! (current version 2.0)
 
 This Wiki is intended to serve as a reference for those interested in using the CoastalImageLib. CoastalImageLib is a Python- based library that produces common coastal image products intended for quantitative analysis of coastal environments. This library contains functions to georectify and merge multiple oblique camera views, produce statistical image products for a given set of images, create subsampled pixel instruments for use in bathymetric inversion, surface current estimation, run-up calculations, and other quantitative analyses. This library also contains support functions to format camera intrinsic values from various input file formats and convert extrinsic values from geographical to user defined local coordinates. This package intends to be an open- source broadly generalizable front end to future coastal imaging applications, ultimately expanding user accessibility to optical remote sensing of coastal environments. 
 
