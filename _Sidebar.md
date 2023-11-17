@@ -10,4 +10,4 @@ CoastalImageLib
 
 >[Support functions](https://github.com/Coastal-Imaging-Research-Network/coastalimagelib/wiki/Support-Functions)
 
->[ArgusIO](https://github.com/Coastal-Imaging-Research-Network/coastalimagelib/wiki/ArgusIO)
+>[argusfunctions](https://github.com/Coastal-Imaging-Research-Network/coastalimagelib/wiki/argusfunctions)
