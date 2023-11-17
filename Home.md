@@ -12,4 +12,5 @@ Jump to the different pages in this wiki:
 * [Support functions](https://github.com/Coastal-Imaging-Research-Network/coastalimagelib/wiki/Support-Functions)
 * [XYZGrid class](https://github.com/Coastal-Imaging-Research-Network/coastalimagelib/wiki/XYZGrid)
 * [CameraData class](https://github.com/Coastal-Imaging-Research-Network/coastalimagelib/wiki/CameraData)
+* [Argus functions](https://github.com/Coastal-Imaging-Research-Network/coastalimagelib/wiki/argusfunctions)
 
