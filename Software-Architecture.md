@@ -5,6 +5,6 @@ The following list depicts the library structure for CoastalImageLib, expressed 
         - class [XYZGrid](https://github.com/Coastal-Imaging-Research-Network/coastalimagelib/wiki/XYZGrid)
         - class [CameraData](https://github.com/Coastal-Imaging-Research-Network/coastalimagelib/wiki/CameraData)
     - [supportfunctions.py](https://github.com/Coastal-Imaging-Research-Network/coastalimagelib/wiki/Support-Functions)
-    - [argusIO.py](https://github.com/Coastal-Imaging-Research-Network/coastalimagelib/wiki/ArgusIO)
+    - [argusfunctions.py](https://github.com/Coastal-Imaging-Research-Network/coastalimagelib/wiki/argusfunctions)
 
 The main user- interactive module is corefunctions.py. Two classes are contained in this module: XYZGrid() and CameraData(). These classes bundle data and functionality vital to the rectification process. XYZGrid() holds the real world target grid on which rectification or pixel subsampling will take place. CameraData() holds camera calibration values, and contains a function for extrinsic value transforms, and a function for calculating camera matrices. Users must initialize instances of these classes for each desired rectification grid, and each calibrated camera.
