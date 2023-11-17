@@ -1,4 +1,4 @@
-[argusIO.py](https://github.com/Coastal-Imaging-Research-Network/coastalimagelib/blob/dev/src/coastalimagelib/argusIO_v2.py) has an Argus specific class and class methods to work with *.raw Argus sensor data
+[argusfunctions.py](https://github.com/Coastal-Imaging-Research-Network/coastalimagelib/blob/dev/src/coastalimagelib/argusfunctions.py) has an Argus specific class and class methods to work with *.raw Argus sensor data
 
 DeBayering workflow:
 1. Initialize cameraIO object
@@ -70,3 +70,49 @@ Methods are listed in alphabetical order.
 
     argusObj.readRaw()
     argusObj.deBayer()
+
+# Function definitions
+Functions are listed in alphabetical order
+
+### **`deBayerArgus`**
+**deBayerArgus(cams, rawPaths, frame=0, numFrames=0)**
+[source](https://github.com/Coastal-Imaging-Research-Network/coastalimagelib/blob/33345ad5fd8dabfb5935430aa0880ae32601007d/src/coastalimagelib/argusfunctions.py#L189)
+
+    This function converts frames at one timestamp for multiple cameras
+    stored in .raw files to matrices formatted for use in this toolbox
+
+    Args:
+        cams (list of strings) - list of cameras. ex: ['c1', 'c2']
+        rawPaths (list of strings): paths from which to load .raw files
+        frame (int): start frame in .raw file to deBayer
+        numFrames (int): number of frames to deBayer from start frame ("frame"),
+            (optional- leave out if only debayering one frame)
+
+    Returns:
+        outmat (ndarray): NxMxK matrix of deBayered images, NxM is height
+            and width of frame, K is number of cameras
+
+Example:
+     cams = ['c1', 'c2']
+     rawPaths = ['C:/Documents/example_C1.raw','C:/Documents/example_C2.raw']
+     outmat = deBayerArgus(cams, rawPaths)
+
+### **`getThreddsTideTp`**
+**getThreddsTideTp(t)**
+[source](https://github.com/Coastal-Imaging-Research-Network/coastalimagelib/blob/33345ad5fd8dabfb5935430aa0880ae32601007d/src/coastalimagelib/argusfunctions.py#L249)
+
+    Get peak period and water level from the FRF thredds server
+
+    Tries EOP first for water level, if doesn't work, uses 8m array
+
+    Args:
+        t: time in epoch (int)
+
+    Returns:
+        Tp: Peak period (float)
+        WL: water level (float)
+
+Example:
+
+     t = 1600000000
+     Tp, WL = getThreddsTideTp(t)
